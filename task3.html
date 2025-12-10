@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family:"Poppins",sans-serif;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:linear-gradient(135deg,#4e399c,#9b59ff);
+            color:#fff;
+        }
+        .wrap{
+            width:100%;
+            max-width:1100px;
+            padding:40px;
+            display:flex;
+            gap:40px;
+            align-items:center;
+        }
+        .hero{
+            flex:1;
+            padding:20px 10px;
+        }
+        .hero h1{
+            font-size:56px;
+            margin:0 0 10px;
+            letter-spacing: -1px;
+        }
+        .hero p{
+            font-size:20px;
+            margin:0;
+            opacity:.95;
+        }
+        .card{
+            width:380px;
+            background:#fff;
+            color:#111;
+            border-radius:12px;
+            padding:28px;
+            box-shadow:0 12px 30px rgba(0,0,0,.18);
+        }
+        .card h2{
+            text-align:center;
+            margin:0 0 18px;
+            font-size:22px;
+        }
+        .form-control{
+            width:100%;
+            padding:12px 14px;
+            border:1px solid #e6e6e6;
+            border-radius:6px;
+            margin-bottom:12px;
+            font-size:14px;
+        }
+        .btn{
+            width:100%;
+            padding:12px;
+            border-radius:6px;
+            border:none;
+            background:#5b7ff6;
+            color:#fff;
+            font-weight:600;
+            cursor:pointer;
+            margin-top:6px;
+        }
+        .small{
+            text-align:center;
+            margin-top:14px;
+            font-size:14px;
+            color:#666;
+        }
+        .small a{ color:#5b7ff6; text-decoration:none; font-weight:600 }
+        @media (max-width:880px){
+            .wrap{flex-direction:column; padding:24px}
+            .hero{order:1;text-align:center}
+            .card{order:2;width:100%;max-width:480px;margin-top:18px}
+            .hero h1{font-size:36px}
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="hero">
+            <h1>Welcome Back!</h1>
+            <p>Access and manage your task efficiently</p>
+        </div>
+
+        <div class="card" role="region" aria-label="Login form">
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="return onSubmit(event)">
+                <input class="form-control" type="email" name="email" placeholder="Email" required>
+                <input class="form-control" type="password" name="password" placeholder="Password" required>
+                <button class="btn" type="submit">Login</button>
+            </form>
+            <div class="small">
+                Don't have an account? <a href="#">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function onSubmit(e){
+            e.preventDefault();
+            // replace with real auth; this is a demo placeholder
+            alert('Login submitted (demo)');
+            return false;
+        }
+    </script>
+</body>
+</html>
+

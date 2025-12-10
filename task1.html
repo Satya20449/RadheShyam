@@ -1,0 +1,528 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Satya Nayak | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ====== CSS START ====== -->
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f4f6;
+            color: #111827;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Dark mode */
+        body.dark {
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        header {
+            background: #111827;
+            color: #f9fafb;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            padding: 5px 8px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: #1f2937;
+        }
+
+        /* Theme toggle button */
+        #themeToggle {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background: #fbbf24;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        body.dark #themeToggle {
+            background: #22c55e;
+            color: #0f172a;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 50px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .hero-text {
+            flex: 1 1 250px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        body.dark .hero-text h2 {
+            color: #9ca3af;
+        }
+
+        .highlight {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            margin-bottom: 20px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #f9fafb;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: #f9fafb;
+        }
+
+        /* Photo area (uses local image if present) */
+        .hero-photo {
+            flex: 0 0 200px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-wrap {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+        }
+
+        .photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-circle {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #f9fafb;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Section titles */
+        section {
+            padding: 30px 0;
+        }
+
+        section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        section h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px;
+            height: 3px;
+            background: #2563eb;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        body.dark .card {
+            background: #020617;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.9);
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        body.dark .muted {
+            color: #9ca3af;
+        }
+
+        /* Skills chips */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .skill-chip {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e5e7eb;
+        }
+
+        body.dark .skill-chip {
+            background: #1e293b;
+        }
+
+        /* Contact section */
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.95rem;
+        }
+
+        .contact-details span {
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px 0 25px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        body.dark footer {
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero {
+                text-align: center;
+            }
+
+            section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+    <!-- ====== CSS END ====== -->
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <div class="logo">Satya Portfolio</div>
+
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button id="themeToggle">Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ====== HERO SECTION ====== -->
+        <section class="hero" id="top">
+            <div class="hero-text">
+                <h1>Hi, I'm <span class="highlight">Satya&nbsp;Nayak</span> 👋</h1>
+                <h2>CSE Honours Student at K L University (KLU)</h2>
+                <p>
+                    I am a Computer Science Engineering (Honours) student, interested in
+                    <b>web development</b>, <b>problem solving</b>, and <b>technology</b>.
+                    I am learning HTML, CSS and JavaScript to build beautiful websites.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="sayHelloBtn">Say Hello</button>
+                    <a href="#projects">
+                        <button class="btn btn-outline">View My Projects</button>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-photo">
+                <div class="photo-wrap" aria-hidden="false">
+                    <!-- Local image: ../photos/satya.jpg (place your file there) -->
+                    <img id="profileImg" src="../photos/satya.jpg" alt="Satya Nayak profile photo">
+                    <div class="photo-circle" id="photoPlaceholder">
+                        Satya<br/>Nayak<br/>CSE Honours
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== ABOUT SECTION ====== -->
+        <section id="about">
+            <h3>About Me</h3>
+            <div class="card">
+                <p>
+                    My name is <b>Satya Nayak</b>. I am studying
+                    <b>CSE Honours</b> at <b>K L University (KLU)</b>.
+                    I love learning new technologies and improving my coding skills
+                    step by step.
+                </p>
+                <br />
+                <p>
+                    My goals are:
+                </p>
+                <ul style="margin-left: 18px; margin-top: 5px;">
+                    <li>To become a skilled software engineer / developer.</li>
+                    <li>To build useful web applications.</li>
+                    <li>To get a good package and make my family proud.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ====== EDUCATION SECTION ====== -->
+        <section id="education">
+            <h3>Education</h3>
+            <div class="card">
+                <div class="card-title">B.Tech CSE (Honours)</div>
+                <div class="muted">K L University (KLU), Vijayawada</div>
+                <p style="margin-top: 8px;">
+                    Currently pursuing Computer Science Engineering Honours.
+                    Learning subjects like <b>Discrete Mathematics</b>,
+                    <b>Web Development</b>, and <b>Java</b>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ====== SKILLS SECTION ====== -->
+        <section id="skills">
+            <h3>Skills</h3>
+            <div class="card">
+                <p>These are some of the skills I am learning and improving:</p>
+                <div class="skills-list">
+                    <span class="skill-chip">HTML</span>
+                    <span class="skill-chip">CSS</span>
+                    <span class="skill-chip">JavaScript</span>
+                    <span class="skill-chip">Java (Basics)</span>
+                    <span class="skill-chip">Problem Solving</span>
+                    <span class="skill-chip">Teamwork</span>
+                    <span class="skill-chip">Communication</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PROJECTS SECTION ====== -->
+        <section id="projects">
+            <h3>Projects</h3>
+
+            <div class="card">
+                <div class="card-title">Student Feedback & Evaluation System</div>
+                <div class="muted">HTML • CSS • JavaScript</div>
+                <p style="margin-top: 6px;">
+                    A simple web project to collect feedback from students about teachers
+                    and courses. It uses HTML forms, CSS for design, and JavaScript to
+                    show messages after submitting the feedback.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Personal Portfolio Website</div>
+                <div class="muted">HTML • CSS • JavaScript</div>
+                <p style="margin-top: 6px;">
+                    This page you are seeing right now is also one of my projects –
+                    a portfolio to show my details, education, skills, and contact info.
+                </p>
+            </div>
+        </section>
+
+        <!-- ====== CONTACT SECTION ====== -->
+        <section id="contact">
+            <h3>Contact</h3>
+            <div class="card">
+                <p>If you want to contact me, you can use these details (you can change them):</p>
+                <div class="contact-details" style="margin-top: 10px;">
+                    <div><span>Email:</span> satyaanayak1@gmail.com</div>
+                    <div><span>Phone:</span> +91-70084-05625</div>
+                    <div><span>Location:</span> Kashingar, Gajapati, Odisha</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © <span id="year"></span> Satya Nayak • Built with HTML, CSS & JavaScript
+    </footer>
+
+    <!-- ====== JAVASCRIPT START ====== -->
+    <script>
+        // Set current year in footer
+        const yearSpan = document.getElementById("year");
+        yearSpan.textContent = new Date().getFullYear();
+
+        // Theme toggle: light / dark mode with persistence
+        const themeToggleBtn = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem('site-theme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark');
+            themeToggleBtn.textContent = 'Light Mode';
+        }
+
+        themeToggleBtn.addEventListener("click", function () {
+            const isDark = document.body.classList.toggle("dark");
+            themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+            localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
+        });
+
+        // Simple "Say Hello" button action
+        const sayHelloBtn = document.getElementById("sayHelloBtn");
+        sayHelloBtn.addEventListener("click", function () {
+            alert("Radhe Radhe 🙏\nHello, this is Satya Nayak from KLU (CSE Honours)!");
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href").substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    const offset = 70;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: "smooth" });
+                }
+            });
+        });
+
+        // Profile image: show placeholder if local image missing
+        const profileImg = document.getElementById('profileImg');
+        const placeholder = document.getElementById('photoPlaceholder');
+
+        profileImg.addEventListener('load', () => {
+            // if image loaded successfully, hide placeholder
+            placeholder.style.display = 'none';
+        });
+
+        profileImg.addEventListener('error', () => {
+            // hide broken image element and keep placeholder visible
+            profileImg.style.display = 'none';
+            placeholder.style.display = 'flex';
+        });
+
+        // Try to trigger load check (some browsers cache)
+        if (profileImg.complete) {
+            if (profileImg.naturalWidth === 0) {
+                profileImg.dispatchEvent(new Event('error'));
+            } else {
+                profileImg.dispatchEvent(new Event('load'));
+            }
+        }
+    </script>
+    <!-- ====== JAVASCRIPT END ====== -->
+</body>
+</html>
+<!-- ...existing code... -->

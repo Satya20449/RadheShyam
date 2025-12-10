@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simple Working Cart</title>
+
+<style>
+body{
+    font-family:Poppins, sans-serif;
+    background:#f0f0ff;
+    margin:0;
+    padding:20px;
+}
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:12px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.btn{
+    margin-top:10px;
+    width:100%;
+    padding:8px;
+    background:#5533ff;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+.cart-box{
+    position:fixed;
+    right:20px;
+    top:20px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+</head>
+<body>
+
+<h1>Working Cart Demo</h1>
+
+<div class="cart-box">
+    Cart: <span id="cartCount">0</span> items
+</div>
+
+<div class="products" id="products"></div>
+
+<div style="margin-top:40px;">
+    <h2>Your Cart Items:</h2>
+    <div id="cartItems"></div>
+</div>
+
+<script>
+// ---------- PRODUCTS ----------
+const products = [
+    {id:"1", name:"Watch", price:1999, img:"https://picsum.photos/201"},
+    {id:"2", name:"Shoes", price:2499, img:"https://picsum.photos/202"},
+    {id:"3", name:"Headphones", price:1499, img:"https://picsum.photos/203"},
+];
+
+// ---------- CART ----------
+let cart = [];
+
+// ---------- DISPLAY PRODUCTS ----------
+function showProducts(){
+    document.getElementById("products").innerHTML =
+        products.map(p => `
+            <div class="card">
+                <img src="${p.img}">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+            </div>
+        `).join("");
+}
+showProducts();
+
+// ---------- ADD TO CART ----------
+function addToCart(id){
+    let item = cart.find(x => x.id === id);
+    if(item){
+        item.qty++;
+    } else {
+        cart.push({id:id, qty:1});
+    }
+    updateCartUI();
+}
+
+// ---------- UPDATE UI ----------
+function updateCartUI(){
+    // update count
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cartCount").innerText = count;
+
+    // update cart items list
+    document.getElementById("cartItems").innerHTML =
+        cart.map(item => {
+            let p = products.find(x => x.id === item.id);
+            return `<p>${p.name} × ${item.qty}</p>`;
+        }).join("");
+}
+</script>
+
+</body>
+</html>

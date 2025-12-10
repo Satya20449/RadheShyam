@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>All Tasks - Index</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+    }
+    h1 { margin-bottom: 4px; }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+    input, button {
+      padding: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+    }
+    button {
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+    }
+    .btn-small {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+    .muted {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .viewer {
+        height: 60vh;
+      }
+    }
+    .task-list button {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 4px;
+      background: #f9fafb;
+    }
+    .task-list button:hover {
+      background: #e5e7eb;
+    }
+    .viewer {
+      height: 70vh;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      overflow: hidden;
+    }
+    .viewer iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>All Tasks – Launcher</h1>
+  <p class="muted">Login karke ek hi page se saare tasks open karo.</p>
+
+  <!-- LOGIN BOX -->
+  <div id="loginBox" class="card">
+    <h3>Login</h3>
+    <input id="username" type="text" placeholder="Username"><br>
+    <input id="password" type="password" placeholder="Password"><br>
+    <button id="loginBtn" class="btn-primary">Login</button>
+    <button id="demoFill" class="btn-small">Use Demo Credentials</button>
+    <p class="muted">Demo: Username <b>satya</b>, Password <b>12345</b></p>
+  </div>
+
+  <!-- MAIN APP (HIDDEN BEFORE LOGIN) -->
+  <div id="app" class="card" style="display:none;">
+    <div class="top-row">
+      <div>
+        <strong id="welcomeText"></strong><br>
+        <span class="muted">Status: <span id="statusText">Logged in</span></span>
+      </div>
+      <button id="logoutBtn" class="btn-small">Logout</button>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT SIDE: TASK BUTTONS -->
+      <div>
+        <h4>Tasks</h4>
+        <div class="task-list" id="taskList">
+          <!-- buttons JS se aayenge -->
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: VIEWER -->
+      <div>
+        <div class="top-row">
+          <div class="muted">Loaded: <span id="loadedPath">none</span></div>
+          <button id="openNewTab" class="btn-small">Open in New Tab</button>
+        </div>
+        <div class="viewer">
+          <iframe id="taskFrame"
+            srcdoc="<p style='padding:12px;font-size:14px;'>Please click a task from the left side.</p>">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG: YAHAN SAARE TASK LINKS ======
+  // NOTE: yeh files index.html ke saath same folder me honi chahiye
+  const TASKS = [
+    { id: "task1",  title: "Portfolio",            path: "task1.html"  },
+    { id: "task2",  title: "Products Showcase",    path: "task2.html"  },
+    { id: "task3",  title: "Login UI",             path: "task3.html"  },
+    { id: "task4",  title: "Themed Layout",        path: "task4.html"  },
+    { id: "task5",  title: "Business Website",     path: "task5.html"  },
+    { id: "task6",  title: "Greeting + Clock",     path: "task6.html"  },
+    { id: "task7",  title: "Book Store",           path: "task7.html"  },
+    { id: "task8",  title: "Product Showcase OOP", path: "task8.html"  },
+    { id: "task9",  title: "Travel Explorer",      path: "task9.html"  },
+    { id: "task10", title: "Task Manager",         path: "task10.html" },
+    { id: "task11", title: "Weather App",          path: "task11.html" },
+    { id: "task12", title: "Cart Demo",            path: "task12.html" },
+    { id: "ExamP1", title: "Travel Blocks Exam",   path: "ExamP1.html" },
+    { id: "travel1",title: "WeTravels UI",         path: "travel1.html"}
+  ];
+
+  const AUTH_USER = "satya";
+  const AUTH_PASS = "12345";
+
+  // ELEMENTS
+  const loginBox   = document.getElementById("loginBox");
+  const appBox     = document.getElementById("app");
+  const usernameEl = document.getElementById("username");
+  const passwordEl = document.getElementById("password");
+  const welcomeEl  = document.getElementById("welcomeText");
+  const statusEl   = document.getElementById("statusText");
+  const taskListEl = document.getElementById("taskList");
+  const taskFrame  = document.getElementById("taskFrame");
+  const loadedPathEl = document.getElementById("loadedPath");
+
+  // ====== LOGIN LOGIC ======
+  document.getElementById("demoFill").onclick = function () {
+    usernameEl.value = AUTH_USER;
+    passwordEl.value = AUTH_PASS;
+  };
+
+  document.getElementById("loginBtn").onclick = function () {
+    const u = usernameEl.value.trim();
+    const p = passwordEl.value.trim();
+
+    if (u === AUTH_USER && p === AUTH_PASS) {
+      // success
+      loginBox.style.display = "none";
+      appBox.style.display = "block";
+      welcomeEl.textContent = "Welcome, " + u;
+      statusEl.textContent = "Logged in";
+      buildTaskButtons();
+    } else {
+      alert("Wrong username or password.");
+    }
+  };
+
+  document.getElementById("logoutBtn").onclick = function () {
+    appBox.style.display = "none";
+    loginBox.style.display = "block";
+    usernameEl.value = "";
+    passwordEl.value = "";
+    taskFrame.srcdoc = "<p style='padding:12px;font-size:14px;'>Logged out.</p>";
+    loadedPathEl.textContent = "none";
+  };
+
+  // ====== TASK BUTTONS BANANA ======
+  function buildTaskButtons() {
+    taskListEl.innerHTML = ""; // clear
+    TASKS.forEach(task => {
+      const btn = document.createElement("button");
+      btn.textContent = task.id + " - " + task.title;
+      btn.onclick = function () {
+        loadTask(task.path);
+      };
+      taskListEl.appendChild(btn);
+    });
+  }
+
+  // ====== LOAD TASK INSIDE IFRAME ======
+  function loadTask(path) {
+    loadedPathEl.textContent = path;
+    taskFrame.src = path;
+  }
+
+  // ====== OPEN CURRENT TASK IN NEW TAB ======
+  document.getElementById("openNewTab").onclick = function () {
+    const p = loadedPathEl.textContent;
+    if (!p || p === "none") {
+      alert("Pehle koi task open karo.");
+      return;
+    }
+    window.open(p, "_blank");
+  };
+</script>
+
+</body>
+</html>
